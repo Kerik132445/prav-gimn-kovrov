@@ -11947,6 +11947,9 @@ body>header {
 	margin: 0 auto;
 
 	padding: 28px 0 32px;
+
+	max-height: calc(100vh - 140px);
+	overflow-y: auto;
 }
 
 
@@ -12025,6 +12028,23 @@ body>header {
 		repeat(3, minmax(0, 1fr));
 
 	gap: 12px;
+}
+
+.mega-menu__grid--sveden .mega-menu__item {
+	min-height: 64px;
+	padding: 12px 14px;
+	gap: 12px;
+}
+
+.mega-menu__grid--sveden .mega-menu__icon {
+	width: 40px;
+	height: 40px;
+}
+
+.mega-menu__grid--sveden .mega-menu__icon img {
+	width: 20px;
+	height: 20px;
+	filter: brightness(0) invert(1);
 }
 
 

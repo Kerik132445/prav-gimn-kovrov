@@ -76,23 +76,103 @@
 			]
 		},
 		sveden: [
-			{ title: "Основные сведения", link: "sveden/common.html" },
-			{ title: "Структура и органы управления", link: "sveden/struct.html" },
-			{ title: "Документы", link: "sveden/document.html" },
-			{ title: "Образование", link: "sveden/education.html" },
-			{ title: "Образовательные стандарты", link: "sveden/eduStandarts.html" },
-			{ title: "Руководство", link: "sveden/managers.html" },
-			{ title: "Педагогический состав", link: "sveden/employees.html" },
-			{ title: "Материально-техническое обеспечение", link: "sveden/objects.html" },
-			{ title: "Платные образовательные услуги", link: "sveden/paid_edu.html" },
-			{ title: "Финансово-хозяйственная деятельность", link: "sveden/budget.html" },
-			{ title: "Вакантные места для приема", link: "sveden/vacant.html" },
-			{ title: "Стипендии и меры поддержки", link: "sveden/grants.html" },
-			{ title: "Доступная среда (ОВЗ)", link: "sveden/objects.html#ovz" },
-			{ title: "Международное сотрудничество", link: "sveden/inter.html" },
-			{ title: "Организация питания", link: "sveden/catering.html" }
-		]
+			{
+				title: "Основные сведения",
+				description: "Дата создания, учредитель, адрес и режим работы",
+				icon: "assets/icons/sveden/01_school.svg",
+				link: "sveden/common.html"
+			},
+			{
+				title: "Структура и органы управления",
+				description: "Управление гимназией и структурные подразделения",
+				icon: "assets/icons/sveden/02_struct.svg",
+				link: "sveden/struct.html"
+			},
+			{
+				title: "Документы",
+				description: "Устав, лицензия, аккредитация и локальные акты",
+				icon: "assets/icons/sveden/03_document.svg",
+				link: "sveden/document.html"
+			},
+			{
+				title: "Образование",
+				description: "Уровни, программы, учебные планы и календарный график",
+				icon: "assets/icons/sveden/04_education.svg",
+				link: "sveden/education.html"
+			},
+			{
+				title: "Образовательные стандарты",
+				description: "ФГОС и требования к образовательным программам",
+				icon: "assets/icons/sveden/05_standarts.svg",
+				link: "sveden/eduStandarts.html"
+			},
+			{
+				title: "Руководство",
+				description: "Директор и заместители руководителя гимназии",
+				icon: "assets/icons/sveden/06_management.svg",
+				link: "sveden/managers.html"
+			},
+			{
+				title: "Педагогический состав",
+				description: "Сведения о квалификации и стаже педагогов",
+				icon: "assets/icons/sveden/07_employees.svg",
+				link: "sveden/employees.html"
+			},
+			{
+				title: "Материально-техническое обеспечение",
+				description: "Кабинеты, спорткомплекс, библиотека и храмы",
+				icon: "assets/icons/sveden/08_objects.svg",
+				link: "sveden/objects.html"
+			},
+			{
+				title: "Платные образовательные услуги",
+				description: "Порядок оказания и стоимость дополнительных услуг",
+				icon: "assets/icons/sveden/09_paid_edu.svg",
+				link: "sveden/paid_edu.html"
+			},
+			{
+				title: "Финансово-хозяйственная деятельность",
+				description: "Поступление и расходование финансовых средств",
+				icon: "assets/icons/sveden/10_budget.svg",
+				link: "sveden/budget.html"
+			},
+			{
+				title: "Вакантные места для приема",
+				description: "Наличие свободных мест по классам для поступления",
+				icon: "assets/icons/sveden/11_vacant.svg",
+				link: "sveden/vacant.html"
+			},
+			{
+				title: "Стипендии и меры поддержки",
+				description: "Льготы, поощрения и социальная поддержка учащихся",
+				icon: "assets/icons/sveden/12_grants.svg",
+				link: "sveden/grants.html"
+			},
+			{
+				title: "Доступная среда (ОВЗ)",
+				description: "Условия обучения и доступность для лиц с ОВЗ",
+				icon: "assets/icons/sveden/08_objects.svg",
+				link: "sveden/objects.html#ovz"
+			},
+			{
+				title: "Международное сотрудничество",
+				description: "Международные договоры и программы обмена",
+				icon: "assets/icons/sveden/13_inter.svg",
+				link: "sveden/inter.html"
+			},
+			{
+				title: "Организация питания",
+				description: "Условия питания, меню и охрана здоровья учащихся",
+				icon: "assets/icons/sveden/14_catering.svg",
+				link: "sveden/catering.html"
+			}
+		],
+		svedenMega: {
+			title: "Сведения об образовательной организации",
+			description: "Обязательная информация о деятельности гимназии"
+		}
 	};
+	menuData.svedenMega.items = menuData.sveden;
 
 	// ---------------------------------------------------------
 	// 1. ДЕСКТОПНОЕ МЕГАМЕНЮ
@@ -112,6 +192,7 @@
 		megaMenuTitle.textContent = data.title;
 		if (megaMenuDescription) megaMenuDescription.textContent = data.description;
 		megaMenuContent.innerHTML = "";
+		megaMenuContent.classList.toggle("mega-menu__grid--sveden", type === "svedenMega");
 
 		data.items.forEach(item => {
 			const link = document.createElement("a");
@@ -168,7 +249,13 @@
 					closeMegaMenu();
 					return;
 				}
-				const type = toggle.textContent.trim().startsWith("Учеба") ? "study" : "parents";
+				const label = toggle.textContent.trim();
+				let type = "parents";
+				if (label.startsWith("Учеба")) {
+					type = "study";
+				} else if (label.startsWith("Сведения")) {
+					type = "svedenMega";
+				}
 				openMegaMenu(type, toggle);
 			});
 		});
@@ -288,7 +375,7 @@
 			mobileDrawer.innerHTML = `
 				<div class="mobile-drawer__header">
 					<a href="${resolvePath('index.html')}" class="mobile-drawer__brand">
-						<img src="${resolvePath('assets/icons/logo_star.png')}" alt="Логотип гимназии" class="mobile-drawer__logo" width="36" height="36">
+						<img src="${resolvePath('assets/icons/pwa/icon-192.png')}" alt="Логотип гимназии" class="mobile-drawer__logo" width="36" height="36">
 						<div class="mobile-drawer__brand-info">
 							<span class="mobile-drawer__brand-title">Гимназия г. Коврова</span>
 							<span class="mobile-drawer__brand-sub">Официальный сайт</span>
@@ -425,7 +512,7 @@
 							<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
 							<span>+7 (49232) 4-01-95</span>
 						</a>
-						<p class="mobile-drawer__address">г. Ковров, ул. Подлесная, д. 10</p>
+						<p class="mobile-drawer__address">г. Ковров, ул. Подлесная, д. 10/1</p>
 					</div>
 				</div>
 			`;

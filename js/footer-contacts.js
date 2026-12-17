@@ -10,9 +10,9 @@
 		spassky: {
 			id: 'spassky',
 			name: 'Спасский корпус',
-			address: 'г. Ковров, ул. Подлесная, д. 10',
+			address: 'г. Ковров, ул. Подлесная, д. 10/1',
 			addressNote: 'Спасский корпус (приёмная, 1–4 классы)',
-			badgeText: 'г. Ковров, ул. Подлесная, 10 (Спасский корпус)',
+			badgeText: 'г. Ковров, ул. Подлесная, 10/1 (Спасский корпус)',
 			mapSrc: 'https://yandex.ru/map-widget/v1/?ll=41.329367%2C56.362333&z=18&mode=whatshere&whatshere%5Bpoint%5D=41.329367%2C56.362333&whatshere%5Bzoom%5D=18',
 			routeHref: 'https://yandex.ru/maps/?rtext=~56.362333%2C41.329367&rtt=auto'
 		},
